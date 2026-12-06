@@ -29,6 +29,41 @@ input,textarea{font:inherit;color:var(--ink)}
 svg{display:block}
 .hidden{display:none!important}
 
+/* ---------- accent colors (Pro) ---------- */
+html[data-accent="ocean"]{--primary:#0B6FD6;--primary-soft:#E2EFFC;--grad:linear-gradient(135deg,#0B6FD6 0%,#2A9DF4 55%,#22C3A6 100%)}
+html[data-accent="emerald"]{--primary:#0E8F69;--primary-soft:#E0F4EC;--grad:linear-gradient(135deg,#0E8F69 0%,#22B07D 55%,#B8D432 100%)}
+html[data-accent="rose"]{--primary:#D23C6F;--primary-soft:#FCE6EE;--grad:linear-gradient(135deg,#D23C6F 0%,#EE6A8E 55%,#FFA36C 100%)}
+html[data-accent="amber"]{--primary:#C25E00;--primary-soft:#FDEEDC;--grad:linear-gradient(135deg,#C25E00 0%,#F08A24 55%,#F7C548 100%)}
+html[data-theme="dark"][data-accent="ocean"]{--primary:#5AB0FF;--primary-soft:#14304D}
+html[data-theme="dark"][data-accent="emerald"]{--primary:#4FD1A1;--primary-soft:#123A2E}
+html[data-theme="dark"][data-accent="rose"]{--primary:#FF7FA5;--primary-soft:#45182A}
+html[data-theme="dark"][data-accent="amber"]{--primary:#FFB15C;--primary-soft:#40280F}
+
+/* ---------- Pro ---------- */
+.pro-card{border-radius:24px;padding:20px;background:var(--grad);color:#fff;box-shadow:0 12px 30px rgba(91,61,245,.25);position:relative;overflow:hidden}
+.pro-card::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.pro-card h3{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.pro-card p{margin:0;opacity:.92;font-size:14.5px;position:relative;z-index:1}
+.pro-card .btn{background:#fff;color:#1B1730;margin-top:14px;position:relative;z-index:1}
+.pro-pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;letter-spacing:.5px;padding:3px 8px;border-radius:99px;background:var(--grad);color:#fff}
+.meter{height:8px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden;position:relative;z-index:1}
+.meter i{display:block;height:100%;background:#fff;border-radius:9px}
+.perks{display:flex;flex-direction:column;gap:12px;margin:16px 0 6px}
+.perk{display:flex;gap:12px;align-items:center;font-size:15px;font-weight:550}
+.perk .pi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--primary-soft);color:var(--primary);flex:none}
+.perk .pi svg{width:20px;height:20px}
+.pay-head{margin:-10px -18px 0;padding:26px 20px 22px;background:var(--grad);color:#fff;border-radius:28px 28px 0 0;text-align:center}
+.pay-head .crown{width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto 10px}
+.pay-head .crown svg{width:32px;height:32px}
+.pay-head h3{margin:0;font-size:22px}
+.dialog .pay-head p{margin:6px 0 0;opacity:.95;color:#fff}
+.swatches{display:flex;gap:10px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line)}
+.sw.on{box-shadow:0 0 0 2.5px var(--ink)}
+.limit-banner{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);color:var(--ink);font-size:14px;width:100%;text-align:left}
+.limit-banner b{color:var(--accent)}
+.limit-banner svg{width:22px;height:22px;color:var(--accent);flex:none}
+
 /* ---------- layout ---------- */
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
 .view{position:absolute;inset:0;overflow-y:auto;padding:calc(var(--safe-top) + 8px) 18px calc(var(--nav-h) + var(--safe-bottom) + 28px);
@@ -340,6 +375,10 @@ const ICON = {
   pill: I('<rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="m8.5 8.5 7 7"/>'),
   gift: I('<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5"/><path d="M12 8C10 4 6.5 4.5 7 7c.3 1 2 1 5 1ZM12 8c2-4 5.5-3.5 5-1-.3 1-2 1-5 1Z"/>'),
   toy: I('<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17"/><path d="M6 6c3 2 3 10 0 12M18 6c-3 2-3 10 0 12"/>'),
+  crown: I('<path d="M3.5 8 7.5 12 12 5l4.5 7 4-4-1.8 10.5H5.3Z"/><path d="M5.5 21h13"/>'),
+  palette: I('<path d="M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.5-1.2-1.6-1.2-2.8 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/>'),
+  infinity: I('<path d="M6.5 15.5a3.5 3.5 0 1 1 0-7c3.5 0 7.5 7 11 7a3.5 3.5 0 1 0 0-7c-3.5 0-7.5 7-11 7Z"/>'),
+  heart: I('<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20Z"/>'),
   backup: I('<path d="M4 7c0-2 3.6-3.5 8-3.5S20 5 20 7s-3.6 3.5-8 3.5S4 9 4 7Z"/><path d="M4 7v10c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5V7M4 12c0 2 3.6 3.5 8 3.5s8-1.5 8-3.5"/>'),
 };
 
@@ -379,6 +418,12 @@ const STR = {
     next:'Siguiente', start:'Empezar', skip:'Saltar',
     shareText:'📍 {name} está en: {loc}',
     cats:{documents:'Documentos',keys:'Llaves',electronics:'Electrónicos',clothes:'Ropa',tools:'Herramientas',kitchen:'Cocina',health:'Salud',kids:'Juguetes',seasonal:'Temporada',other:'Otros'},
+    proTitle:'¿Dónde lo dejé? Pro', proSub:'Un solo pago. Tuyo para siempre.', proPerk1:'Objetos ilimitados', proPerk2:'Respaldos: exporta e importa tus datos', proPerk3:'Colores para personalizar la app', proPerk4:'Apoyas a un desarrollador independiente',
+    buyPro:'Desbloquear Pro', buyProPrice:'Desbloquear Pro · {p}', restore:'Restaurar compra', notNow:'Ahora no', youArePro:'Eres Pro', thanksPro:'¡Gracias por apoyar la app! Todo está desbloqueado.',
+    proUnlocked:'¡Pro desbloqueado! Gracias 💜', proPending:'Tu pago está pendiente. Pro se activará en cuanto se confirme.', proUnavailable:'La compra estará disponible cuando la app esté publicada en Google Play.', proError:'No se pudo completar la compra. Inténtalo de nuevo.',
+    restored:'Compra restaurada', nothingRestore:'No encontramos una compra de Pro en esta cuenta de Google',
+    limitTitle:'Llegaste a {n} objetos gratis', limitSub:'Desbloquea Pro para guardar objetos ilimitados.', freeUsage:'Usas {u} de {n} objetos gratis', spacesLeft:'Te quedan <b>{n}</b> espacios gratis. Toca para ver Pro.',
+    accent:'Color de la app', accentS:'Elige tu color favorito', backupTitle:'Los respaldos son parte de Pro', backupSub:'Guarda una copia de todos tus objetos y recupérala en otro celular.', colorTitle:'Los colores son parte de Pro', colorSub:'Personaliza la app con tu color favorito.',
     ago:'hace', justNow:'justo ahora',
   },
   en: {
@@ -415,12 +460,20 @@ const STR = {
     next:'Next', start:'Get started', skip:'Skip',
     shareText:'📍 {name} is in: {loc}',
     cats:{documents:'Documents',keys:'Keys',electronics:'Electronics',clothes:'Clothes',tools:'Tools',kitchen:'Kitchen',health:'Health',kids:'Toys',seasonal:'Seasonal',other:'Other'},
+    proTitle:'Where Did I Put It? Pro', proSub:'One payment. Yours forever.', proPerk1:'Unlimited items', proPerk2:'Backups: export and import your data', proPerk3:'Colors to personalize the app', proPerk4:'You support an independent developer',
+    buyPro:'Unlock Pro', buyProPrice:'Unlock Pro · {p}', restore:'Restore purchase', notNow:'Not now', youArePro:'You’re Pro', thanksPro:'Thanks for supporting the app! Everything is unlocked.',
+    proUnlocked:'Pro unlocked! Thank you 💜', proPending:'Your payment is pending. Pro will turn on as soon as it’s confirmed.', proUnavailable:'Purchases will be available once the app is published on Google Play.', proError:'The purchase couldn’t be completed. Please try again.',
+    restored:'Purchase restored', nothingRestore:'We couldn’t find a Pro purchase on this Google account',
+    limitTitle:'You reached {n} free items', limitSub:'Unlock Pro to save unlimited items.', freeUsage:'You’re using {u} of {n} free items', spacesLeft:'<b>{n}</b> free spaces left. Tap to see Pro.',
+    accent:'App color', accentS:'Pick your favorite color', backupTitle:'Backups are part of Pro', backupSub:'Save a copy of all your items and restore it on another phone.', colorTitle:'Colors are part of Pro', colorSub:'Personalize the app with your favorite color.',
     ago:'ago', justNow:'just now',
   }
 };
 const CAT_ICON = {documents:'doc',keys:'key',electronics:'phone',clothes:'shirt',tools:'wrench',kitchen:'cup',health:'pill',kids:'toy',seasonal:'gift',other:'box'};
 const CAT_COLOR = {documents:'#5B3DF5',keys:'#F59E0B',electronics:'#0EA5E9',clothes:'#EC4899',tools:'#64748B',kitchen:'#14A37F',health:'#E5484D',kids:'#8B5CF6',seasonal:'#FF7A59',other:'#6C6688'};
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
+const FREE_LIMIT = 30;
+const ACCENTS = [['violet','#5B3DF5'],['ocean','#0B6FD6'],['emerald','#0E8F69'],['rose','#D23C6F'],['amber','#C25E00']];
 
 /* ---------------- Settings ---------------- */
 const store = {
@@ -428,7 +481,7 @@ const store = {
   set(k, v){ try{ localStorage.setItem('dld.'+k, JSON.stringify(v)); }catch(e){} }
 };
 const S = {
-  lang: store.get('lang','auto'), theme: store.get('theme','auto'), voiceAnswers: store.get('voiceAnswers', true), onboarded: store.get('onboarded', false)
+  lang: store.get('lang','auto'), accent: store.get('accent','violet'), theme: store.get('theme','auto'), voiceAnswers: store.get('voiceAnswers', true), onboarded: store.get('onboarded', false)
 };
 function lang(){ if(S.lang!=='auto') return S.lang; const n=(navigator.language||'es').toLowerCase(); return n.startsWith('es')?'es':(n.startsWith('en')?'en':'es'); }
 function t(k, vars){ let s = STR[lang()][k]; if(s===undefined) s = STR.en[k] ?? k; if(vars && typeof s==='string') for(const v in vars) s = s.replace('{'+v+'}', vars[v]); return s; }
@@ -630,10 +683,51 @@ function applyTheme(){
   const dark = S.theme==='dark' || (S.theme==='auto' && sysDark);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.querySelector('meta[name=theme-color]').content = dark ? '#0E0C16' : '#F5F3FB';
+  applyAccent();
   Platform.themeChanged(dark);
 }
 if(mq && mq.addEventListener) mq.addEventListener('change', applyTheme);
 window.__onSystemTheme = () => applyTheme();
+function applyAccent(){ const a = isPro() ? S.accent : 'violet'; if(a && a!=='violet') document.documentElement.dataset.accent=a; else delete document.documentElement.dataset.accent; }
+
+/* ---------------- Pro (one-time purchase through Google Play) ---------------- */
+function isPro(){ if(Native){ try{ return !!Native.isPro(); }catch(e){ return false; } } return true; /* web preview: everything unlocked */ }
+function proPrice(){ if(Native){ try{ return Native.getProPrice()||''; }catch(e){} } return ''; }
+const canAddItem = () => isPro() || ITEMS.length < FREE_LIMIT;
+window.__onProChanged = (v) => { applyAccent(); render(); if(v) toast(t('proUnlocked')); };
+function paywall(reason){
+  Platform.haptic();
+  const head = reason==='limit' ? [t('limitTitle',{n:FREE_LIMIT}), t('limitSub')] : reason==='backup' ? [t('backupTitle'), t('backupSub')] : reason==='color' ? [t('colorTitle'), t('colorSub')] : [t('proTitle'), t('proSub')];
+  const price = proPrice();
+  const perks = [['infinity','proPerk1'],['backup','proPerk2'],['palette','proPerk3'],['heart','proPerk4']];
+  const {el, close} = pushLayer(`<div class="scrim"><div class="dialog">
+    <div class="pay-head"><div class="crown">${ICON.crown}</div><h3>${head[0]}</h3><p>${head[1]}</p></div>
+    <div class="perks">${perks.map(([ic,k])=>`<div class="perk"><div class="pi">${ICON[ic]}</div>${t(k)}</div>`).join('')}</div>
+    <p style="text-align:center;margin:10px 0 0;font-weight:600;color:var(--ink)">${t('proSub')}</p>
+    <button class="btn block" id="pBuy" style="margin-top:14px">${ICON.crown} ${price ? t('buyProPrice',{p:price}) : t('buyPro')}</button>
+    <div class="btns" style="margin-top:10px"><button class="btn ghost" id="pRestore">${t('restore')}</button><button class="btn ghost" id="pNo">${t('notNow')}</button></div>
+  </div></div>`);
+  el.onclick = e => { if(e.target===el) close(); };
+  $('#pNo',el).onclick = close;
+  $('#pBuy',el).onclick = async () => { const ok = await buyPro(); if(ok) close(); };
+  $('#pRestore',el).onclick = async () => { const ok = await restorePro(); if(ok) close(); };
+}
+async function buyPro(){
+  if(!Native){ toast(t('proUnavailable')); return false; }
+  const r = await nativeCall('buyPro');
+  if(r.ok){ applyAccent(); render(); toast(t('proUnlocked')); return true; }
+  if(r.data==='pending') toast(t('proPending'));
+  else if(r.data==='unavailable') toast(t('proUnavailable'));
+  else if(r.data!=='cancelled') toast(t('proError'));
+  return false;
+}
+async function restorePro(){
+  if(!Native){ toast(t('proUnavailable')); return false; }
+  const r = await nativeCall('restorePro');
+  applyAccent(); render();
+  toast(r.ok ? t('restored') : t('nothingRestore'));
+  return !!r.ok;
+}
 
 /* ---------------- Router ---------------- */
 let TAB = 'home';
@@ -687,6 +781,10 @@ function viewHome(){
       <button class="btn block" id="emptyAdd">${ICON.plus} ${t('addFirst')}</button>
       <button class="btn ghost block" id="emptyDemo" style="margin-top:10px">${ICON.sparkle} ${t('loadDemo')}</button></div>`;
     return html;
+  }
+  if(!isPro() && ITEMS.length >= FREE_LIMIT-5){
+    const left = Math.max(0, FREE_LIMIT-ITEMS.length);
+    html += `<button class="limit-banner" id="limitBanner">${ICON.crown}<span>${left ? t('spacesLeft',{n:left}) : `<b>${t('limitTitle',{n:FREE_LIMIT})}</b>. ${t('limitSub')}`}</span></button>`;
   }
   html += `<div class="stats"><div class="stat"><b>${ITEMS.length}</b><span>${t('statItems')}</span></div><div class="stat"><b>${places.size}</b><span>${t('statPlaces')}</span></div><div class="stat"><b>${imp.length}</b><span>${t('statImportant')}</span></div></div>`;
   if(imp.length){
@@ -743,16 +841,27 @@ function viewPlaces(){
 }
 function viewSettings(){
   const seg = (key, opts) => `<div class="seg" data-seg="${key}">${opts.map(([v,l])=>`<button data-v="${v}" class="${S[key]===v?'on':''}">${l}</button>`).join('')}</div>`;
+  const pro = isPro();
+  const used = Math.min(ITEMS.length, FREE_LIMIT);
+  const proCard = pro
+    ? `<div class="pro-card"><h3>${ICON.crown.replace('<svg','<svg style="width:22px;height:22px"')} ${t('youArePro')}</h3><p>${t('thanksPro')}</p></div>`
+    : `<div class="pro-card"><h3>${ICON.crown.replace('<svg','<svg style="width:22px;height:22px"')} ${t('proTitle')}</h3><p>${t('freeUsage',{u:ITEMS.length,n:FREE_LIMIT})}</p>
+       <div class="meter"><i style="width:${Math.round(used/FREE_LIMIT*100)}%"></i></div>
+       <button class="btn block" id="goPro">${proPrice()?t('buyProPrice',{p:proPrice()}):t('buyPro')}</button></div>`;
+  const pill = pro ? '' : `<span class="pro-pill">PRO</span>`;
   return `<div class="topbar"><h1>${t('settings')}</h1></div>
-  <div class="group" style="margin-top:8px">
+  ${proCard}
+  <div class="group" style="margin-top:16px">
     <div class="row"><div class="ri">${ICON.globe}</div><div class="rt"><b>${t('language')}</b><span>${t('languageS')}</span></div>${seg('lang',[['auto',t('auto')],['es','ES'],['en','EN']])}</div>
     <div class="row"><div class="ri">${ICON.moon}</div><div class="rt"><b>${t('theme')}</b><span>${t('themeS')}</span></div>${seg('theme',[['auto',t('auto')],['light',ICON.sun],['dark',ICON.moon]])}</div>
+    <div class="row" id="accentRow"><div class="ri">${ICON.palette}</div><div class="rt"><b>${t('accent')} ${pill}</b><span>${t('accentS')}</span></div></div>
+    <div style="padding:0 16px 14px 68px;margin-top:-6px;border-bottom:1px solid var(--line)"><div class="swatches">${ACCENTS.map(([k,c])=>`<button class="sw ${(pro?S.accent:'violet')===k?'on':''}" data-acc="${k}" style="background:${c}" aria-label="${k}"></button>`).join('')}</div></div>
     <button class="row" id="tVoice"><div class="ri">${ICON.volume}</div><div class="rt"><b>${t('voiceAns')}</b><span>${t('voiceAnsS')}</span></div><div class="switch ${S.voiceAnswers?'on':''}"></div></button>
   </div>
   <div class="section-h"><h3>${t('backup')}</h3></div>
   <div class="group">
-    <button class="row" id="exp"><div class="ri">${ICON.download}</div><div class="rt"><b>${t('exportB')}</b><span>${t('exportS')}</span></div></button>
-    <button class="row" id="imp"><div class="ri">${ICON.upload}</div><div class="rt"><b>${t('importB')}</b><span>${t('importS')}</span></div></button>
+    <button class="row" id="exp"><div class="ri">${ICON.download}</div><div class="rt"><b>${t('exportB')} ${pill}</b><span>${t('exportS')}</span></div></button>
+    <button class="row" id="imp"><div class="ri">${ICON.upload}</div><div class="rt"><b>${t('importB')} ${pill}</b><span>${t('importS')}</span></div></button>
   </div>
   <div class="section-h"><h3>${t('data')}</h3></div>
   <div class="group">
@@ -775,6 +884,7 @@ function bindView(){
     $('#homeSearch') && ($('#homeSearch').onsubmit = e => { e.preventDefault(); const q=$('#homeQ').value.trim(); if(q) handleUtterance(q); });
     $('#emptyAdd') && ($('#emptyAdd').onclick = () => openEditor());
     $('#emptyDemo') && ($('#emptyDemo').onclick = loadDemo);
+    $('#limitBanner') && ($('#limitBanner').onclick = () => paywall('limit'));
   }
   if(TAB==='search'){
     const q=$('#q'); let tmr;
@@ -793,6 +903,8 @@ function bindView(){
     v.querySelectorAll('[data-seg]').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=seg.dataset.seg; S[k]=b.dataset.v; store.set(k,S[k]); if(k==='theme') applyTheme(); render(); }));
     $('#tVoice').onclick = () => { S.voiceAnswers=!S.voiceAnswers; store.set('voiceAnswers',S.voiceAnswers); render(); };
     $('#exp').onclick = exportData; $('#imp').onclick = importData; $('#demo').onclick = loadDemo;
+    $('#goPro') && ($('#goPro').onclick = () => paywall('pro'));
+    v.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{ if(!isPro()){ paywall('color'); return; } S.accent=b.dataset.acc; store.set('accent',S.accent); applyAccent(); render(); });
     $('#wipe').onclick = () => confirmDialog(t('wipeTitle'), t('delSub'), t('wipe'), async ()=>{ await DB.clear(); await reload(); toast(t('wiped')); render(); });
   }
 }
@@ -844,6 +956,7 @@ function guessCategory(name){
 
 /* ---------------- Editor ---------------- */
 function openEditor(item=null, prefill={}){
+  if(!item && !canAddItem()){ paywall('limit'); return; }
   const it = item ? {...item} : {category:'other', important:false};
   Object.assign(it, Object.fromEntries(Object.entries(prefill).filter(([k,v])=>v!==undefined && v!==null && v!=='')));
   if(item) it.category = item.category || it.category;
@@ -954,11 +1067,13 @@ function confirmDialog(title, sub, okLabel, onOk){
 
 /* ---------------- Backup ---------------- */
 async function exportData(){
+  if(!isPro()){ paywall('backup'); return; }
   const json = JSON.stringify({app:'dondelodeje', version:1, exportedAt:new Date().toISOString(), items:ITEMS}, null, 1);
   const d = new Date(); const name = `dondelodeje-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   if(await Platform.exportBackup(json, name)) toast(t('exported'));
 }
 async function importData(){
+  if(!isPro()){ paywall('backup'); return; }
   const txt = await Platform.importBackup(); if(!txt) return;
   try{
     const data = JSON.parse(txt); const items = Array.isArray(data) ? data : data.items;

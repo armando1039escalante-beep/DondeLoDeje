@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
     private var cameraUri: Uri? = null
     private var pendingExport: String? = null
     private var appDark = false
+    private lateinit var pro: ProManager
 
     // ---------- Activity result launchers ----------
 
@@ -132,6 +133,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         appDark = isSystemDark()
+
+        pro = ProManager(this) { isPro ->
+            if (::webView.isInitialized) {
+                webView.evaluateJavascript("window.__onProChanged && window.__onProChanged($isPro)", null)
+            }
+        }
+        pro.start()
 
         root = FrameLayout(this)
         webView = WebView(this)
@@ -213,7 +221,14 @@ class MainActivity : ComponentActivity() {
         webView.evaluateJavascript("window.__onSystemTheme && window.__onSystemTheme(${isSystemDark()})", null)
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Picks up purchases completed outside the app (pending payments, other devices).
+        if (::pro.isInitialized) pro.refresh(null)
+    }
+
     override fun onDestroy() {
+        pro.end()
         tts?.shutdown()
         tts = null
         io.shutdown()
@@ -412,6 +427,22 @@ class MainActivity : ComponentActivity() {
             startForResult(id) {
                 importLauncher.launch(arrayOf("application/json", "text/plain", "application/octet-stream"))
             }
+        }
+
+        @JavascriptInterface
+        fun isPro(): Boolean = pro.isPro
+
+        @JavascriptInterface
+        fun getProPrice(): String = pro.price()
+
+        @JavascriptInterface
+        fun buyPro(id: String) {
+            runOnUiThread { pro.buy { ok, reason -> callback(id, ok, reason) } }
+        }
+
+        @JavascriptInterface
+        fun restorePro(id: String) {
+            runOnUiThread { pro.refresh { ok -> callback(id, ok, null) } }
         }
 
         @JavascriptInterface

@@ -1,4 +1,4 @@
-name: Build APK
+name: Build APK and AAB
 
 on:
   push:
@@ -22,24 +22,50 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build APK
+      # The upload key is stored encrypted in keystore/. Its password lives in the
+      # repository secret KEYSTORE_PASSWORD (Settings → Secrets and variables → Actions).
+      - name: Unlock upload key
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_PASSWORD" ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 \
+              -in keystore/upload-keystore.jks.enc -out "$RUNNER_TEMP/upload.jks" -pass env:KEYSTORE_PASSWORD
+            echo "DLD_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "DLD_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "SIGNED_FOR_PLAY=yes" >> "$GITHUB_ENV"
+            echo "Upload key unlocked: builds are ready for Google Play."
+          else
+            echo "::warning::KEYSTORE_PASSWORD secret not set. Building with the test key (fine for your phone, not for Google Play)."
+            echo "SIGNED_FOR_PLAY=no" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK and App Bundle
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace
+          ./gradlew assembleRelease bundleRelease --stacktrace
           cp app/build/outputs/apk/release/*.apk DondeLoDeje.apk
+          cp app/build/outputs/bundle/release/*.aab DondeLoDeje.aab
 
-      - name: Upload APK (Actions)
+      - name: Upload build files (Actions)
         uses: actions/upload-artifact@v4
         with:
-          name: DondeLoDeje-APK
-          path: DondeLoDeje.apk
+          name: DondeLoDeje-build
+          path: |
+            DondeLoDeje.apk
+            DondeLoDeje.aab
 
-      - name: Publish APK as a Release (direct download)
+      - name: Publish as a Release (direct download)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: "¿Dónde lo dejé? — última versión"
-          body: "Descarga **DondeLoDeje.apk** desde tu celular e instálalo. / Download DondeLoDeje.apk on your phone and install it."
-          files: DondeLoDeje.apk
+          body: |
+            **DondeLoDeje.apk**: descárgalo en tu celular e instálalo. / Download on your phone and install.
+            **DondeLoDeje.aab**: el archivo que se sube a Google Play Console. / The file you upload to Google Play Console.
+            Firmado para Google Play / Signed for Google Play: ${{ env.SIGNED_FOR_PLAY }}
+          files: |
+            DondeLoDeje.apk
+            DondeLoDeje.aab
           make_latest: true
