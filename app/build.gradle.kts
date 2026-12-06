@@ -60,4 +60,6 @@ dependencies {
     implementation("androidx.webkit:webkit:1.12.1")
     implementation("androidx.exifinterface:exifinterface:1.3.7")
     implementation("com.android.billingclient:billing:8.0.0")
+    // Billing pulls an old Fragment library; the Activity Result APIs need 1.3.0+.
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
 }
