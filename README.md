@@ -17,6 +17,13 @@ App para Android que recuerda dónde guardas tus cosas. Dile **"Dejé las llaves
 - **Español / Inglés** automático o manual, **tema claro / oscuro**.
 - **100 % privado**: sin cuentas, sin internet, sin anuncios y **sin permisos peligrosos**.
 
+## Versión Pro y Google Play
+
+- Gratis: hasta 30 objetos. **Pro** (pago único con Google Play, producto `pro_lifetime`): objetos ilimitados, respaldos y colores.
+- Guía completa para publicar, textos de la ficha y respuestas de Play Console: [`docs/PLAY_STORE.md`](docs/PLAY_STORE.md).
+- Política de privacidad: [`docs/privacy.html`](docs/privacy.html). Gráficos para la tienda: [`store-assets/`](store-assets/).
+- Cada cambio genera en **Releases → latest** el `.apk` (para tu celular) y el `.aab` (para Google Play).
+
 ## Cómo obtener el APK
 
 ### Opción A: Android Studio (en tu computadora)
@@ -41,5 +48,5 @@ app/src/main/
   res/                    Íconos, temas claro/oscuro, nombre de la app ES/EN
 ```
 
-- `minSdk 24` (Android 7.0+), `targetSdk 35` (Android 15).
+- `minSdk 24` (Android 7.0+), `targetSdk 36` (Android 16, requisito actual de Google Play).
 - El APK de *release* está firmado con la clave de depuración para instalarlo directamente; para publicarlo en Google Play, usa tu propia clave.
